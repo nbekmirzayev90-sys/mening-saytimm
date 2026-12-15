@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Yo'l Ustasi — Yuk mashinasi simulyatori</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="c"></canvas>
+
+  <div id="hud" class="hidden">
+    <button id="pauseBtn" class="pbtn" aria-label="Pauza">II</button>
+    <div class="box tl">
+      <div><small>Qolgan masofa</small><b id="hDist">0 m</b></div>
+      <div><small>Vaqt</small><b id="hTime">0:00</b></div>
+      <div><small>Hisob</small><b id="hMoney">$0</b></div>
+    </div>
+    <div class="progress"><i id="hProg"></i></div>
+    <div class="box bl">
+      <label>Yoqilg'i<span class="bar"><i id="hFuel"></i></span></label>
+      <label>Holat<span class="bar dmg"><i id="hDmg"></i></span></label>
+      <small id="hStn"></small>
+    </div>
+    <div class="box br">
+      <b id="hSpeed">0</b><small id="hUnit">km/soat</small>
+      <span id="hGear">1-uzatma</span>
+      <span id="hLight">Faralar o'chiq</span>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="touch">
+    <div class="pad">
+      <button data-k="left">◀</button>
+      <button data-k="right">▶</button>
+    </div>
+    <div class="pad">
+      <button data-a="act">E</button>
+      <button data-a="cam">Kamera</button>
+      <button data-a="radio">Radio</button>
+      <button data-a="horn">Signal</button>
+      <button data-a="light">Faralar</button>
+      <button data-k="brake">Tormoz</button>
+      <button data-k="gas" class="gas">Gaz</button>
+    </div>
+  </div>
+
+  <div id="intro">
+    <div class="bar top"></div><div class="bar bottom"></div>
+    <div class="title">YO'L <em>USTASI</em></div>
+    <div class="sub">Yuk mashinasi simulyatori</div>
+    <div class="load"><i id="ldBar"></i></div>
+    <div id="ldTip">Yuklanmoqda...</div>
+    <button id="introMusic" class="linkbtn" onpointerdown="event.stopPropagation()">♪ Kirish musiqasi: original (o'z qo'shig'ingizni tanlang)</button>
+  </div>
+  <div id="hub" class="hidden"></div>
+  <div id="radio"></div>
+  <input type="file" id="fileMusic" accept="audio/*" multiple hidden>
+  <input type="file" id="fileIntro" accept="audio/*" hidden>
+  <div id="end" class="panel hidden"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
